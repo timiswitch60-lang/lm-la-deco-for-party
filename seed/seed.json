@@ -1,0 +1,667 @@
+{
+ "version": 1,
+ "hero": {
+  "image": "/images/scenographie-5.webp"
+ },
+ "about": {
+  "image": "/images/about_beige.webp",
+  "paragraphs": [
+   "Je m'appelle Nathalie Le Magoariec, et je suis la créatrice de LM La Déco for Party. Je vous propose une décoration personnalisée, parfaitement mise en place avec goût et amour.",
+   "Mon objectif : rendre votre célébration plus exceptionnelle et plus sublime que ce que vous imaginiez. N'hésitez plus et faites de votre événement un univers qui vous ressemble."
+  ]
+ },
+ "stats": [
+  {
+   "value": 150,
+   "suffix": "+",
+   "label": "Événements décorés"
+  },
+  {
+   "value": 100,
+   "suffix": "%",
+   "label": "Sur mesure"
+  },
+  {
+   "value": 5,
+   "suffix": "",
+   "label": "Départements couverts"
+  },
+  {
+   "value": 4,
+   "suffix": ".9★",
+   "label": "Note clients"
+  }
+ ],
+ "prestations": [
+  {
+   "title": "Mariages",
+   "text": "Un décor qui raconte votre histoire, de la cérémonie jusqu'à la piste de danse."
+  },
+  {
+   "title": "Anniversaires",
+   "text": "Des ambiances sur mesure, pour les 1 an comme pour les 60 ans."
+  },
+  {
+   "title": "Baby showers & baptêmes",
+   "text": "Douceur, couleurs pastel et petites attentions pour accueillir les premiers instants."
+  },
+  {
+   "title": "Soirées d'entreprise",
+   "text": "Lancements, séminaires, fêtes de fin d'année : une image soignée pour votre marque."
+  },
+  {
+   "title": "Fiançailles & EVJF",
+   "text": "Des moments intimistes, pensés dans le détail, pour célébrer entre proches."
+  },
+  {
+   "title": "Sur-mesure",
+   "text": "Une envie particulière ? Racontez-moi votre projet, on l'imagine ensemble."
+  }
+ ],
+ "video": {
+  "url": "/lm%20la%20deco%20for%20party%20video.mp4"
+ },
+ "galleries": [
+  {
+   "id": "presentation-entreprise",
+   "title": "Présentation de l'entreprise",
+   "description": "Découvrez nos projets événementiels, nos scénographies immersives et nos créations sur-mesure en images.",
+   "visible": true,
+   "items": [
+    {
+     "url": "/images/presentation-1.webp",
+     "caption": "Je suis prête à penser votre décor"
+    },
+    {
+     "url": "/images/presentation-2.webp",
+     "caption": "Pour vos vitrines et opérations marketing"
+    },
+    {
+     "url": "/images/presentation-3.webp",
+     "caption": "Création d'un univers immersif"
+    },
+    {
+     "url": "/images/presentation-4.webp",
+     "caption": "Décoration à thème personnalisée entreprise"
+    },
+    {
+     "url": "/images/presentation-5.webp",
+     "caption": "Réservez la décoration de votre événement"
+    }
+   ]
+  },
+  {
+   "id": "blanche-neige",
+   "title": "Blanche Neige",
+   "description": "Shooting d'inspiration mariés et scénographie féerique autour du thème Blanche-Neige.",
+   "visible": true,
+   "items": [
+    {
+     "url": "/images/scenographie-1.webp",
+     "caption": "Robe de mariée et table d'honneur"
+    },
+    {
+     "url": "/images/scenographie-2.webp",
+     "caption": "Verre en cristal et art de la table"
+    },
+    {
+     "url": "/images/scenographie-3.webp",
+     "caption": "Cadre baroque doré avec biche"
+    },
+    {
+     "url": "/images/scenographie-4.webp",
+     "caption": "Composition florale et assiette raffinée"
+    },
+    {
+     "url": "/images/scenographie-5.webp",
+     "caption": "Scénographie florale mariée et roses rouges"
+    },
+    {
+     "url": "/images/scenographie-6.webp",
+     "caption": "Bague d'alliance et écrin en velours bordeaux"
+    },
+    {
+     "url": "/images/scenographie-7.webp",
+     "caption": "Nœud papillon bordeaux et miroir doré"
+    },
+    {
+     "url": "/images/scenographie-8.webp",
+     "caption": "Table Wedding Cake et miroir enchanté"
+    },
+    {
+     "url": "/images/scenographie-9.webp",
+     "caption": "Détail du gâteau de mariage et livre vintage"
+    },
+    {
+     "url": "/images/scenographie-10.webp",
+     "caption": "Détail pomme dorée et bonbonnière en cristal"
+    },
+    {
+     "url": "/images/scenographie-11.webp",
+     "caption": "Gâteau de mariage majestueux et roses rouges"
+    },
+    {
+     "url": "/images/scenographie-12.webp",
+     "caption": "Livre vintage ouvert Ils vécurent heureux"
+    },
+    {
+     "url": "/images/scenographie-13.webp",
+     "caption": "Escalier fleuri et bougies féeriques vue d'en haut"
+    },
+    {
+     "url": "/images/scenographie-14.webp",
+     "caption": "Décoration florale et bougies au pied de l'escalier"
+    },
+    {
+     "url": "/images/scenographie-15.webp",
+     "caption": "Détail pétales de rose, perles et conte féerique"
+    },
+    {
+     "url": "/images/blanche-neige-16.webp",
+     "caption": "Mariée tenant la pomme rouge Oui féerique"
+    },
+    {
+     "url": "/images/blanche-neige-17.webp",
+     "caption": "Les mariés souriants sur l'escalier fleuri"
+    },
+    {
+     "url": "/images/blanche-neige-18.webp",
+     "caption": "Cadre baroque de la Reine Blanche-Neige"
+    },
+    {
+     "url": "/images/blanche-neige-19.webp",
+     "caption": "Mariés enlacés sur les marches vue du dessus"
+    },
+    {
+     "url": "/images/blanche-neige-20.webp",
+     "caption": "Mariés devant le décor rouge Just Married"
+    },
+    {
+     "url": "/images/blanche-neige-21.webp",
+     "caption": "Mariés debout près de la table d'honneur bordeaux"
+    },
+    {
+     "url": "/images/blanche-neige-22.webp",
+     "caption": "Mariée assise et marié debout élégant"
+    },
+    {
+     "url": "/images/blanche-neige-23.webp",
+     "caption": "Bouquet de fleurs bordeaux et chandeliers dorés"
+    },
+    {
+     "url": "/images/blanche-neige-24.webp",
+     "caption": "Bouquet floral d'exception devant néon Just Married"
+    },
+    {
+     "url": "/images/blanche-neige-25.webp",
+     "caption": "Vue d'ensemble de la salle de réception bordeaux"
+    },
+    {
+     "url": "/images/blanche-neige-26.webp",
+     "caption": "Grande table ronde bordeaux avec cascade florale rouge"
+    },
+    {
+     "url": "/images/blanche-neige-27.webp",
+     "caption": "Table d'honneur rectangulaire bordeaux et chandeliers"
+    },
+    {
+     "url": "/images/blanche-neige-28.webp",
+     "caption": "Détail cascade florale et assiette raffinée"
+    },
+    {
+     "url": "/images/blanche-neige-29.webp",
+     "caption": "Alignement des chandeliers et verres en cristal"
+    },
+    {
+     "url": "/images/blanche-neige-30.webp",
+     "caption": "Ambiance tamisée chandeliers et piano à musique féerique"
+    },
+    {
+     "url": "/images/blanche-neige-31.webp",
+     "caption": "Détail verre cristal, roses rouges et perles d'art de la table"
+    }
+   ]
+  },
+  {
+   "id": "circus",
+   "title": "Circus",
+   "description": "Un univers festif, gourmand et rétro inspiré des arts du cirque et des fêtes foraines vintage.",
+   "visible": true,
+   "items": [
+    {
+     "url": "/images/circus-1.webp",
+     "caption": "Mariés partageant une barbe à papa géante"
+    },
+    {
+     "url": "/images/circus-2.webp",
+     "caption": "Gâteau de mariage carrousel et cheval de manège"
+    },
+    {
+     "url": "/images/circus-3.webp",
+     "caption": "Espace détente et photobooth bohème vintage"
+    },
+    {
+     "url": "/images/circus-4.webp",
+     "caption": "Mariés jouant avec les barbes à papa géantes"
+    },
+    {
+     "url": "/images/circus-5.webp",
+     "caption": "Papeterie et menu personnalisé thème cirque"
+    },
+    {
+     "url": "/images/circus-6.webp",
+     "caption": "Décoration Circus"
+    },
+    {
+     "url": "/images/circus-7.webp",
+     "caption": "Décoration Circus"
+    },
+    {
+     "url": "/images/circus-8.webp",
+     "caption": "Décoration Circus"
+    },
+    {
+     "url": "/images/circus-9.webp",
+     "caption": "Décoration Circus"
+    },
+    {
+     "url": "/images/circus-10.webp",
+     "caption": "Décoration Circus"
+    },
+    {
+     "url": "/images/circus-11.webp",
+     "caption": "Décoration Circus"
+    },
+    {
+     "url": "/images/circus-12.webp",
+     "caption": "Décoration Circus"
+    },
+    {
+     "url": "/images/circus-13.webp",
+     "caption": "Décoration Circus"
+    },
+    {
+     "url": "/images/circus-14.webp",
+     "caption": "Décoration Circus"
+    },
+    {
+     "url": "/images/circus-15.webp",
+     "caption": "Décoration Circus"
+    },
+    {
+     "url": "/images/circus-16.webp",
+     "caption": "Décoration Circus"
+    },
+    {
+     "url": "/images/circus-17.webp",
+     "caption": "Décoration Circus"
+    },
+    {
+     "url": "/images/circus-18.webp",
+     "caption": "Décoration Circus"
+    },
+    {
+     "url": "/images/circus-19.webp",
+     "caption": "Décoration Circus"
+    },
+    {
+     "url": "/images/circus-20.webp",
+     "caption": "Décoration Circus"
+    },
+    {
+     "url": "/images/circus-21.webp",
+     "caption": "Décoration Circus"
+    },
+    {
+     "url": "/images/circus-22.webp",
+     "caption": "Décoration Circus"
+    }
+   ]
+  },
+  {
+   "id": "dolce-vita",
+   "title": "Dolce Vita",
+   "description": "Une ambiance ensoleillée, élégante et champêtre aux accents italiens et estivaux.",
+   "visible": true,
+   "items": [
+    {
+     "url": "/images/dolce-vita-1.webp",
+     "caption": "Décoration Dolce Vita"
+    },
+    {
+     "url": "/images/dolce-vita-2.webp",
+     "caption": "Décoration Dolce Vita"
+    },
+    {
+     "url": "/images/dolce-vita-3.webp",
+     "caption": "Décoration Dolce Vita"
+    },
+    {
+     "url": "/images/dolce-vita-4.webp",
+     "caption": "Décoration Dolce Vita"
+    },
+    {
+     "url": "/images/dolce-vita-5.webp",
+     "caption": "Décoration Dolce Vita"
+    },
+    {
+     "url": "/images/dolce-vita-6.webp",
+     "caption": "Décoration Dolce Vita"
+    },
+    {
+     "url": "/images/dolce-vita-7.webp",
+     "caption": "Décoration Dolce Vita"
+    },
+    {
+     "url": "/images/dolce-vita-8.webp",
+     "caption": "Décoration Dolce Vita"
+    },
+    {
+     "url": "/images/dolce-vita-9.webp",
+     "caption": "Décoration Dolce Vita"
+    },
+    {
+     "url": "/images/dolce-vita-10.webp",
+     "caption": "Décoration Dolce Vita"
+    },
+    {
+     "url": "/images/dolce-vita-12.webp",
+     "caption": "Décoration Dolce Vita"
+    }
+   ]
+  },
+  {
+   "id": "boheme-boise",
+   "title": "Bohème Boisé",
+   "description": "Un style authentique, chaleureux et naturel mêlant éléments en bois et touches végétales.",
+   "visible": true,
+   "items": [
+    {
+     "url": "/images/boheme-boise-1.webp",
+     "caption": "Décoration Bohème Boisé"
+    },
+    {
+     "url": "/images/boheme-boise-2.webp",
+     "caption": "Décoration Bohème Boisé"
+    },
+    {
+     "url": "/images/boheme-boise-3.webp",
+     "caption": "Décoration Bohème Boisé"
+    },
+    {
+     "url": "/images/boheme-boise-4.webp",
+     "caption": "Décoration Bohème Boisé"
+    },
+    {
+     "url": "/images/boheme-boise-5.webp",
+     "caption": "Décoration Bohème Boisé"
+    },
+    {
+     "url": "/images/boheme-boise-6.webp",
+     "caption": "Décoration Bohème Boisé"
+    },
+    {
+     "url": "/images/boheme-boise-7.webp",
+     "caption": "Décoration Bohème Boisé"
+    },
+    {
+     "url": "/images/boheme-boise-8.webp",
+     "caption": "Décoration Bohème Boisé"
+    },
+    {
+     "url": "/images/boheme-boise-9.webp",
+     "caption": "Décoration Bohème Boisé"
+    },
+    {
+     "url": "/images/boheme-boise-10.webp",
+     "caption": "Décoration Bohème Boisé"
+    },
+    {
+     "url": "/images/boheme-boise-11.webp",
+     "caption": "Décoration Bohème Boisé"
+    },
+    {
+     "url": "/images/boheme-boise-12.webp",
+     "caption": "Décoration Bohème Boisé"
+    },
+    {
+     "url": "/images/boheme-boise-13.webp",
+     "caption": "Décoration Bohème Boisé"
+    },
+    {
+     "url": "/images/boheme-boise-14.webp",
+     "caption": "Décoration Bohème Boisé"
+    },
+    {
+     "url": "/images/boheme-boise-15.webp",
+     "caption": "Décoration Bohème Boisé"
+    },
+    {
+     "url": "/images/boheme-boise-16.webp",
+     "caption": "Décoration Bohème Boisé"
+    },
+    {
+     "url": "/images/boheme-boise-17.webp",
+     "caption": "Décoration Bohème Boisé"
+    },
+    {
+     "url": "/images/boheme-boise-18.webp",
+     "caption": "Décoration Bohème Boisé"
+    },
+    {
+     "url": "/images/boheme-boise-19.webp",
+     "caption": "Décoration Bohème Boisé"
+    },
+    {
+     "url": "/images/boheme-boise-20.webp",
+     "caption": "Décoration Bohème Boisé"
+    },
+    {
+     "url": "/images/boheme-boise-21.webp",
+     "caption": "Décoration Bohème Boisé"
+    },
+    {
+     "url": "/images/boheme-boise-22.webp",
+     "caption": "Décoration Bohème Boisé"
+    },
+    {
+     "url": "/images/boheme-boise-23.webp",
+     "caption": "Décoration Bohème Boisé"
+    },
+    {
+     "url": "/images/boheme-boise-24.webp",
+     "caption": "Décoration Bohème Boisé"
+    },
+    {
+     "url": "/images/boheme-boise-25.webp",
+     "caption": "Décoration Bohème Boisé"
+    },
+    {
+     "url": "/images/boheme-boise-26.webp",
+     "caption": "Décoration Bohème Boisé"
+    }
+   ]
+  },
+  {
+   "id": "noel",
+   "title": "Noël",
+   "description": "Une décoration féérique et chaleureuse pour célébrer la magie des fêtes de fin d'année.",
+   "visible": true,
+   "items": [
+    {
+     "url": "/images/noel-1.webp",
+     "caption": "Décoration Noël"
+    },
+    {
+     "url": "/images/noel-2.webp",
+     "caption": "Décoration Noël"
+    },
+    {
+     "url": "/images/noel-3.webp",
+     "caption": "Décoration Noël"
+    },
+    {
+     "url": "/images/noel-4.webp",
+     "caption": "Décoration Noël"
+    },
+    {
+     "url": "/images/noel-5.webp",
+     "caption": "Décoration Noël"
+    },
+    {
+     "url": "/images/noel-6.webp",
+     "caption": "Décoration Noël"
+    },
+    {
+     "url": "/images/noel-7.webp",
+     "caption": "Décoration Noël"
+    },
+    {
+     "url": "/images/noel-8.webp",
+     "caption": "Décoration Noël"
+    },
+    {
+     "url": "/images/noel-9.webp",
+     "caption": "Décoration Noël"
+    },
+    {
+     "url": "/images/noel-10.webp",
+     "caption": "Décoration Noël"
+    },
+    {
+     "url": "/images/noel-11.webp",
+     "caption": "Décoration Noël"
+    },
+    {
+     "url": "/images/noel-12.webp",
+     "caption": "Décoration Noël"
+    },
+    {
+     "url": "/images/noel-13.webp",
+     "caption": "Décoration Noël"
+    },
+    {
+     "url": "/images/noel-14.webp",
+     "caption": "Décoration Noël"
+    },
+    {
+     "url": "/images/noel-15.webp",
+     "caption": "Décoration Noël"
+    },
+    {
+     "url": "/images/noel-16.webp",
+     "caption": "Décoration Noël"
+    },
+    {
+     "url": "/images/noel-17.webp",
+     "caption": "Décoration Noël"
+    },
+    {
+     "url": "/images/noel-18.webp",
+     "caption": "Décoration Noël"
+    },
+    {
+     "url": "/images/noel-19.webp",
+     "caption": "Décoration Noël"
+    },
+    {
+     "url": "/images/noel-20.webp",
+     "caption": "Décoration Noël"
+    },
+    {
+     "url": "/images/noel-21.webp",
+     "caption": "Décoration Noël"
+    }
+   ]
+  },
+  {
+   "id": "epure",
+   "title": "Épuré",
+   "description": "Une décoration raffinée et minimaliste, tout en délicatesse et élégance.",
+   "visible": true,
+   "items": [
+    {
+     "url": "/images/epure-1.webp",
+     "caption": "Décoration Épuré"
+    },
+    {
+     "url": "/images/epure-2.webp",
+     "caption": "Décoration Épuré"
+    },
+    {
+     "url": "/images/epure-3.webp",
+     "caption": "Décoration Épuré"
+    },
+    {
+     "url": "/images/epure-4.webp",
+     "caption": "Décoration Épuré"
+    },
+    {
+     "url": "/images/epure-5.webp",
+     "caption": "Décoration Épuré"
+    },
+    {
+     "url": "/images/epure-6.webp",
+     "caption": "Décoration Épuré"
+    },
+    {
+     "url": "/images/epure-7.webp",
+     "caption": "Décoration Épuré"
+    },
+    {
+     "url": "/images/epure-8.webp",
+     "caption": "Décoration Épuré"
+    },
+    {
+     "url": "/images/epure-9.webp",
+     "caption": "Décoration Épuré"
+    },
+    {
+     "url": "/images/epure-10.webp",
+     "caption": "Décoration Épuré"
+    },
+    {
+     "url": "/images/epure-11.webp",
+     "caption": "Décoration Épuré"
+    },
+    {
+     "url": "/images/epure-12.webp",
+     "caption": "Décoration Épuré"
+    },
+    {
+     "url": "/images/epure-13.webp",
+     "caption": "Décoration Épuré"
+    },
+    {
+     "url": "/images/epure-14.webp",
+     "caption": "Décoration Épuré"
+    },
+    {
+     "url": "/images/epure-15.webp",
+     "caption": "Décoration Épuré"
+    },
+    {
+     "url": "/images/epure-16.webp",
+     "caption": "Décoration Épuré"
+    },
+    {
+     "url": "/images/epure-17.webp",
+     "caption": "Décoration Épuré"
+    },
+    {
+     "url": "/images/epure-18.webp",
+     "caption": "Décoration Épuré"
+    },
+    {
+     "url": "/images/epure-19.webp",
+     "caption": "Décoration Épuré"
+    },
+    {
+     "url": "/images/epure-20.webp",
+     "caption": "Décoration Épuré"
+    }
+   ]
+  }
+ ],
+ "reviews": []
+}
