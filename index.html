@@ -1105,7 +1105,12 @@ header.scrolled{box-shadow:0 10px 40px rgba(18,10,18,.15)}
   #devis-form .quand input::-webkit-calendar-picker-indicator:hover{opacity:1}
   #devis-form .quand input::-webkit-datetime-edit{padding:0}
   #devis-form .quand input:invalid{border-color:rgba(255,250,244,.22)!important}
-  @media (max-width:720px){.quand{max-width:none}}
+  .quand-grid>.field{min-width:0}
+  .quand{width:100%;box-sizing:border-box}
+  #devis-form .quand input[type="date"],#devis-form .quand input[type="time"]{display:block;box-sizing:border-box;min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;margin:0}
+  #devis-form .quand input::-webkit-date-and-time-value{text-align:left;margin:0}
+  @media (max-width:720px){.quand{max-width:100%}.quand-grid{gap:0}}
+  @media (max-width:400px){#devis-form .quand input[type="date"],#devis-form .quand input[type="time"]{padding-left:46px;padding-right:10px;font-size:1rem}.quand-ico{left:14px}}
 </style>
 </head>
 <body>
