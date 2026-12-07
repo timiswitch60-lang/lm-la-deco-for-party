@@ -3,6 +3,7 @@ import { purgeCache } from '@netlify/functions';
 import {
   json, isAdmin, makeToken, cookieHeader, codeOk, readBody, loadData, clean, urlsOf, mediaKey,
   dataStore, mediaStore, MO, IMG_MAX, CHUNK, VIDEO_MAX,
+  avisStore, listAvis, googleSearch, googleData, googleKey,
 } from '../lib/common.mjs';
 
 export const config = { path: '/api/admin' };
@@ -55,7 +56,7 @@ export default async (req) => {
       let prev = null;
       try { prev = await loadData(); } catch (e) {}
       await dataStore().setJSON('site.json', next);
-      try { await purgeCache({ tags: ['lm-site-data'] }); } catch (e) { /* le site se met à jour au plus tard en 2 minutes */ }
+      try { await purgeCache({ tags: ['lm-site-data', 'lm-avis'] }); } catch (e) { /* le site se met à jour au plus tard en 2 minutes */ }
       /* On supprime seulement les fichiers envoyés qui ne sont plus utilisés nulle part. */
       const keep = urlsOf(next);
       const gone = [...urlsOf(prev)].filter((u) => !keep.has(u) && mediaKey(u));
@@ -96,6 +97,40 @@ export default async (req) => {
       if (blobs.length !== n) return json(400, { error: 'parts', message: 'La vidéo n’a pas été reçue en entier. Réessayez.' });
       await mediaStore().setJSON(`video/${id}/meta`, { type, size, chunk: CHUNK, n });
       return json(200, { url: `/media/video/${id}.${VID[type]}` });
+    }
+
+    /* ---------- avis déposés sur le site ---------- */
+    if (action === 'avis-list') {
+      return json(200, { avis: await listAvis(), googleKey: !!googleKey() });
+    }
+    if ((action === 'avis-set' || action === 'avis-delete') && req.method === 'POST') {
+      const { id, status } = JSON.parse((await readBody(req, 4096)).toString() || '{}');
+      if (!/^[A-Za-z0-9-]{10,80}$/.test(String(id))) return json(400, { error: 'bad' });
+      const st = avisStore();
+      if (action === 'avis-delete') await st.delete('r/' + id);
+      else {
+        if (!['published', 'pending', 'hidden'].includes(status)) return json(400, { error: 'bad' });
+        const r = await st.get('r/' + id, { type: 'json' });
+        if (!r) return json(404, { error: 'gone', message: 'Cet avis n’existe plus.' });
+        await st.setJSON('r/' + id, { ...r, status });
+      }
+      try { await purgeCache({ tags: ['lm-avis'] }); } catch (e) {}
+      return json(200, { ok: true });
+    }
+
+    /* ---------- fiche Google ---------- */
+    if (action === 'google-search' && req.method === 'POST') {
+      if (!googleKey()) return json(400, { error: 'key', message: 'La clé Google n’est pas encore réglée dans Netlify (voir le guide).' });
+      const { q } = JSON.parse((await readBody(req, 4096)).toString() || '{}');
+      return json(200, { places: await googleSearch(String(q || '').slice(0, 120) || 'LM La Déco for Party') });
+    }
+    if (action === 'google-refresh' && req.method === 'POST') {
+      if (!googleKey()) return json(400, { error: 'key', message: 'La clé Google n’est pas encore réglée dans Netlify (voir le guide).' });
+      const d = await loadData();
+      if (!d || !d.googlePlace) return json(400, { error: 'place', message: 'Choisissez d’abord la fiche Google.' });
+      const g = await googleData(d.googlePlace.id, true);
+      try { await purgeCache({ tags: ['lm-avis'] }); } catch (e) {}
+      return json(200, { google: { name: g.name, rating: g.rating, count: g.count, reviews: (g.reviews || []).length, fetchedAt: g.fetchedAt } });
     }
 
     if (action === 'usage') {

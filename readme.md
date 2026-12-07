@@ -60,3 +60,9 @@ Ces changements améliorent l’information et les bonnes pratiques, mais ne con
 - Fonctionne sur l'offre gratuite de Netlify (Netlify Functions + Netlify Blobs). La mise en ligne doit se faire depuis GitHub : le glisser-déposer ne prend pas en charge les fonctions.
 - Mode d'emploi complet : `GUIDE-ADMIN.md`.
 - Correction : le lien de la vidéo de démonstration ne correspondait pas au nom du fichier (majuscules/minuscules), ce qui la rendait introuvable sur Netlify.
+
+## Version V6 — avis clients et Google
+- Les visiteurs peuvent laisser un avis directement sur le site (note de 1 à 5 étoiles). Il est publié tout de suite, ou après validation si l'option est réglée ainsi dans l'administration.
+- Les avis de la fiche Google s'affichent (clé Google `GOOGLE_PLACES_KEY` à régler dans Netlify : voir `GUIDE-ADMIN.md`).
+- La note moyenne (Google + site) et le chiffre « Note clients » se recalculent en direct à chaque avis.
+- La politique de confidentialité est complétée (section « Avis clients et avis Google »).

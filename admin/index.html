@@ -131,7 +131,7 @@ const $app=document.getElementById('app');
 const h=(t,a,...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a||{})){if(v==null||v===false)continue;if(n==='class')e.className=v;else if(n.startsWith('on'))e.addEventListener(n.slice(2),v);else if(n==='value')e.value=v;else if(n==='checked')e.checked=!!v;else e.setAttribute(n,v===true?'':v)}for(const c of k.flat())if(c!=null&&c!==false)e.append(c.nodeType?c:document.createTextNode(c));return e};
 const P={plus:'M12 5v14M5 12h14',edit:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',up:'m6 15 6-6 6 6',down:'m6 9 6 6 6-6',left:'m15 18-6-6 6-6',trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6',eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',eyeoff:'M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 4.4-1M9.9 9.9a3 3 0 0 0 4.2 4.2',ext:'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',out:'M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l4-4-4-4M14 12H4',img:'M4 5h16v14H4zM4 15l4-4 5 5 3-3 4 4M15 9.5a1.5 1.5 0 1 0 0-.01',vid:'M4 6h11v12H4zM15 10l5-3v10l-5-3',star:'m12 4 2.4 5 5.6.6-4.2 3.8 1.2 5.5L12 16.2 7 18.9l1.2-5.5L4 9.6 9.6 9z'};
 const ic=n=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','ico');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',P[n]);s.append(p);return s};
-const BUILD='1.0';
+const BUILD='1.1';
 let D=null,dirty=false,tab='gal',editing=null,notice=null,fromSeed=false,usage=null,busy='';
 
 async function api(action,opt={}){
@@ -270,7 +270,7 @@ function homeView(){
 /* ---------- prestations & chiffres ---------- */
 function presView(){
  const w=h('div',null,h('div',{class:'ttl'},h('h2',null,'Prestations et chiffres clés')));
- const c=h('div',{class:'card'},h('h3',null,'Chiffres clés'),h('p',{class:'hint'},'Les 4 chiffres animés sous le haut de page. Le chiffre défile de 0 jusqu’au nombre, puis le texte « après » s’ajoute (ex. « + », « % », « .9★ »).'));
+ const c=h('div',{class:'card'},h('h3',null,'Chiffres clés'),h('p',{class:'hint'},'Les 4 chiffres animés sous le haut de page. Le chiffre défile de 0 jusqu’au nombre, puis le texte « après » s’ajoute (ex. « + », « % »). La « Note clients » est calculée toute seule à partir des avis (Google et site) dès qu’il y en a.'));
  const st=h('div',{class:'st'});
  D.stats.forEach(s=>st.append(h('div',{class:'it'},field('Nombre',s.value,x=>s.value=Math.max(0,parseInt(x,10)||0),{type:'number',im:'numeric',min:0}),field('Après le nombre',s.suffix,x=>s.suffix=x,{max:8,ph:'+'}),field('Texte',s.label,x=>s.label=x,{max:40}))));
  c.append(st);w.append(c);
@@ -303,23 +303,77 @@ function vidView(){
 
 /* ---------- avis ---------- */
 const stars=n=>'★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n);
+let AV=null,AVkey=false,AVerr='',gResults=null,gBusy=false;
+async function loadAV(){try{const r=await api('avis-list');AV=r.avis;AVkey=r.googleKey;AVerr=''}catch(e){AVerr=e.message;AV=[]}}
+const pendingCount=()=>(AV||[]).filter(r=>r.status==='pending').length;
+const frDate=d=>d?new Date(d+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'';
+async function avisAct(r,action,status){
+ busy='Mise à jour de l’avis…';renderBar();
+ try{await api(action,{body:{id:r.id,status}});if(action==='avis-delete')AV=AV.filter(x=>x!==r);else r.status=status;busy='';renderBar();render()}
+ catch(e){busy='';say(e.message,'bad')}
+}
+function siteAvisCard(){
+ const c=h('div',{class:'card'},h('h3',null,'Avis laissés sur le site ',h('span',{class:'cnt'},AV?String(AV.length):'…')),
+  h('p',{class:'hint'},'Les visiteurs laissent leur avis avec le bouton « Laisser un avis » de la page d’accueil. La note moyenne et le chiffre « Note clients » se mettent à jour tout seuls.'),
+  h('label',{class:'chk'},h('input',{type:'checkbox',checked:D.avisAuto!==false,onchange:e=>{D.avisAuto=e.target.checked;mark();render()}}),'Publier automatiquement les nouveaux avis'),
+  h('p',{class:'hint'},D.avisAuto!==false?'Les nouveaux avis apparaissent tout de suite sur le site. Vous pouvez les masquer ou les supprimer ici.':'Les nouveaux avis attendent ici que vous cliquiez sur « Publier ».'));
+ if(AVerr)c.append(h('p',{class:'msg bad'},AVerr));
+ if(!AV){c.append(h('p',{class:'hint'},'Chargement…'));loadAV().then(render);return c}
+ const l=h('div',{class:'lst',style:'margin-top:16px'});
+ const lab={published:['Publié','on'],pending:['En attente','off'],hidden:['Masqué','']};
+ AV.forEach(r=>{
+  const [t,k]=lab[r.status]||['?',''];
+  l.append(h('div',{class:'it'},h('div',{class:'row',style:'margin-top:0;justify-content:space-between'},h('span',{class:'stars'},stars(r.rating)),h('span',{class:'badge '+k},t)),
+   h('p',{style:'margin:8px 0 6px;white-space:pre-wrap'},r.text),
+   h('p',{class:'hint',style:'margin:0'},(r.name||'')+(r.event?' · '+r.event:'')+' · '+frDate(r.date)),
+   h('div',{class:'row'},
+    r.status!=='published'?h('button',{type:'button',class:'pri',onclick:()=>avisAct(r,'avis-set','published')},ic('eye'),'Publier'):h('button',{type:'button',onclick:()=>avisAct(r,'avis-set','hidden')},ic('eyeoff'),'Masquer du site'),
+    h('button',{type:'button',class:'dng',onclick:async()=>{if(await ask('Supprimer cet avis ?','L’avis de « '+(r.name||'?')+' » sera effacé définitivement.','Oui, supprimer'))avisAct(r,'avis-delete')}},ic('trash'),'Supprimer'))));
+ });
+ if(!AV.length)l.append(h('p',{class:'hint'},'Aucun avis laissé sur le site pour le moment.'));
+ c.append(l,h('div',{class:'upl'},h('button',{type:'button',onclick:async()=>{AV=null;render()}},'Actualiser la liste')));
+ return c;
+}
+function googleCard(){
+ const c=h('div',{class:'card'},h('h3',null,'Fiche Google'));
+ if(!AV)return c.append(h('p',{class:'hint'},'Chargement…')),c;
+ if(!AVkey){c.append(h('p',{class:'msg'},'Pour afficher les avis Google sur le site, il faut une clé Google gratuite, à mettre une seule fois dans Netlify. La marche à suivre est dans le guide (GUIDE-ADMIN.md, partie « Avis Google »).'));return c}
+ const gp=D.googlePlace;
+ c.append(h('p',{class:'hint'},gp?'Fiche reliée :':'Aucune fiche reliée pour le moment. Cherchez la fiche, puis choisissez la bonne.'));
+ if(gp)c.append(h('div',{class:'it'},h('b',null,gp.name),h('p',{class:'hint',style:'margin:4px 0 0'},gp.address)),
+  h('div',{class:'upl'},h('button',{type:'button',class:'pri',disabled:gBusy,onclick:async()=>{gBusy=true;busy='Lecture de la fiche Google…';renderBar();try{const r=await api('google-refresh',{body:{}});gBusy=false;busy='';say('Avis Google mis à jour : '+(r.google.rating?String(r.google.rating).replace('.',',')+' sur 5, ':'')+r.google.count+' avis.')}catch(e){gBusy=false;busy='';say(e.message,'bad')}}},'Mettre à jour les avis Google maintenant'),
+   h('button',{type:'button',class:'dng',onclick:()=>{D.googlePlace=null;mark();render()}},'Délier la fiche')),
+  h('p',{class:'hint'},'Les avis Google se mettent aussi à jour tout seuls, toutes les 6 heures.'));
+ const q=h('input',{value:'LM La Déco for Party','aria-label':'Nom de la fiche Google'});
+ c.append(h('label',null,gp?'Changer de fiche :':'Nom de l’entreprise sur Google'),h('div',{class:'row'},q,h('button',{type:'button',disabled:gBusy,onclick:async()=>{gBusy=true;busy='Recherche sur Google…';renderBar();try{gResults=(await api('google-search',{body:{q:q.value}})).places}catch(e){say(e.message,'bad')}gBusy=false;busy='';render()}},'Chercher')));
+ if(gResults){
+  const l=h('div',{class:'lst',style:'margin-top:12px'});
+  gResults.forEach(p=>l.append(h('div',{class:'it'},h('b',null,p.name),h('p',{class:'hint',style:'margin:4px 0 0'},p.address+(p.rating?' · '+String(p.rating).replace('.',',')+' ★ ('+p.count+' avis)':'')),
+   h('div',{class:'row'},h('button',{type:'button',class:'pri',onclick:async()=>{D.googlePlace={id:p.id,name:p.name,address:p.address};gResults=null;mark();await save();try{await api('google-refresh',{body:{}})}catch(e){}say('Fiche « '+p.name+' » reliée : ses avis s’affichent maintenant sur le site.')}},'C’est ma fiche')))));
+  if(!gResults.length)l.append(h('p',{class:'hint'},'Aucune fiche trouvée. Essayez avec l’adresse ou la ville.'));
+  c.append(l);
+ }
+ return c;
+}
 function avisView(){
- const w=h('div',null,h('div',{class:'ttl'},h('h2',null,'Avis clients',h('span',{class:'cnt'},String(D.reviews.length))),
-  h('button',{class:'pri',type:'button',onclick:()=>{D.reviews.unshift({name:'',event:'',text:'',rating:5,date:new Date().toISOString().slice(0,7),visible:true});mark();render()}},ic('plus'),'Ajouter un avis')),
-  h('p',{class:'msg'},'Ajoutez uniquement de vrais avis, reçus de vrais clients (message, e-mail, réseaux sociaux…), recopiés fidèlement et avec leur accord. Les faux avis sont interdits par la loi. Ils s’affichent dans « Avis de mes client·e·s » sur le site.'));
- const l=h('div',{class:'lst'});
+ const w=h('div',null,h('div',{class:'ttl'},h('h2',null,'Avis clients')));
+ w.append(siteAvisCard(),googleCard());
+ const m=h('div',{class:'card'},h('div',{class:'ttl',style:'margin:0'},h('h3',{style:'flex:1;margin:0'},'Avis ajoutés à la main ',h('span',{class:'cnt'},String(D.reviews.length))),
+  h('button',{type:'button',onclick:()=>{D.reviews.unshift({name:'',event:'',text:'',rating:5,date:new Date().toISOString().slice(0,7),visible:true});mark();render()}},ic('plus'),'Ajouter un avis')),
+  h('p',{class:'hint'},'Pour recopier un avis reçu par message, e-mail ou sur les réseaux sociaux. Uniquement de vrais avis de vrais clients, avec leur accord : les faux avis sont interdits par la loi.'));
+ const l=h('div',{class:'lst',style:'margin-top:12px'});
  D.reviews.forEach((r,i)=>{
   const sel=h('select',{'aria-label':'Note',onchange:e=>{r.rating=+e.target.value;mark()}},[5,4,3,2,1].map(n=>{const o=h('option',{value:n},stars(n));if(r.rating===n)o.selected=true;return o}));
-  l.append(h('div',{class:'card',style:'margin:0'},
+  l.append(h('div',{class:'it'},
    h('div',{class:'g2'},field('Prénom ou nom affiché',r.name,x=>r.name=x,{max:60,ph:'ex. Sophie L.'}),field('Événement (facultatif)',r.event,x=>r.event=x,{max:60,ph:'ex. Mariage, juin 2026'})),
    h('div',{class:'g2'},h('div',null,h('label',null,'Note'),sel),field('Mois de l’avis (facultatif)',r.date,x=>r.date=x,{type:'month'})),
    field('Avis',r.text,x=>r.text=x,{area:1,max:1200}),
    h('label',{class:'chk'},h('input',{type:'checkbox',checked:r.visible!==false,onchange:e=>{r.visible=e.target.checked;mark()}}),'Visible sur le site'),
-   h('div',{class:'upl'},h('button',{type:'button',disabled:i===0,onclick:()=>move(D.reviews,i,-1)},ic('up'),'Monter'),h('button',{type:'button',disabled:i===D.reviews.length-1,onclick:()=>move(D.reviews,i,1)},ic('down'),'Descendre'),
+   h('div',{class:'row'},h('button',{type:'button',disabled:i===0,onclick:()=>move(D.reviews,i,-1)},ic('up'),'Monter'),h('button',{type:'button',disabled:i===D.reviews.length-1,onclick:()=>move(D.reviews,i,1)},ic('down'),'Descendre'),
     h('button',{type:'button',class:'dng',onclick:()=>{if(confirm('Supprimer cet avis ?')){D.reviews.splice(i,1);mark();render()}}},ic('trash'),'Supprimer'))));
  });
- if(!D.reviews.length)l.append(h('p',{class:'hint'},'Aucun avis pour le moment. Tant qu’il n’y en a pas, le site affiche le message habituel.'));
- w.append(l);return w;
+ m.append(l);w.append(m);
+ return w;
 }
 
 /* ---------- sauvegarde ---------- */
@@ -363,7 +417,7 @@ function resetView(){
    item('home','L’accueil et « Qui suis-je ? »','Remet la grande photo du haut, la photo et le texte de présentation.','La photo du haut de page, la photo et le texte « Qui suis-je ? » reviennent comme à l’origine.'),
    item('pres','Prestations et chiffres','Remet les 6 prestations et les 4 chiffres clés d’origine.','Les prestations et les chiffres clés reviennent comme à l’origine.'),
    item('vid','La vidéo','Remet la vidéo de démonstration d’origine.','La vidéo envoyée sera remplacée par la vidéo d’origine.'),
-   item('avis','Les avis clients','Efface tous les avis ajoutés dans l’onglet « Avis ».','Tous les avis ajoutés seront effacés.'),
+   item('avis','Les avis ajoutés à la main','Efface les avis recopiés à la main dans l’onglet « Avis ». Les avis laissés par les visiteurs et les avis Google ne sont pas touchés.','Tous les avis ajoutés à la main seront effacés.'),
    item('all','Tout remettre à zéro','Remet tout le site comme à l’origine, en une seule fois.','TOUT le site revient comme à l’origine. Tout ce qui a été ajouté ou changé sera perdu.','rzall')));
 }
 
@@ -421,12 +475,13 @@ function renderBar(){
  bar.replaceChildren(h('div',{class:'pill '+(failed?'bad':st)},h('i',{class:'dot'}),h('span',null,txt),failed?h('button',{class:'gold',type:'button',onclick:save},'Réessayer'):null));
 }
 function render(){
- const tabs=[['gal','Galeries'],['home','Accueil'],['pres','Prestations'],['vid','Vidéo'],['avis','Avis'],['rs','Remise à zéro'],['bk','Sauvegarde']];
+ const np=pendingCount();
+ const tabs=[['gal','Galeries'],['home','Accueil'],['pres','Prestations'],['vid','Vidéo'],['avis',np?'Avis ('+np+' en attente)':'Avis'],['rs','Remise à zéro'],['bk','Sauvegarde']];
  const hd=h('header',{class:'top'},
   h('div',{class:'w hrow'},h('a',{class:'brand',href:'/',target:'_blank',rel:'noopener'},h('img',{src:'/images/brand-logo.png',alt:''}),h('span',null,h('b',null,'LM La Déco for Party'),h('small',null,'Gestion du site · version '+BUILD))),
    h('a',{class:'btn hbtn',href:'/',target:'_blank',rel:'noopener','aria-label':'Voir le site'},ic('ext'),h('span',null,'Voir le site')),
    h('button',{class:'hbtn',type:'button','aria-label':'Quitter',onclick:async()=>{if(dirty)await save();try{await api('logout')}catch(e){}dirty=false;loginView()}},ic('out'),h('span',null,'Quitter'))),
-  h('div',{class:'w'},h('nav',{class:'tabs'},tabs.map(([k,t])=>h('button',{type:'button','aria-pressed':tab===k?'true':'false',onclick:()=>{tab=k;editing=null;notice=null;render();scrollTo(0,0)}},t)))));
+  h('div',{class:'w'},h('nav',{class:'tabs'},tabs.map(([k,t])=>h('button',{type:'button','aria-pressed':tab===k?'true':'false',onclick:()=>{tab=k;editing=null;notice=null;if(k==='avis'){AV=null;gResults=null}render();scrollTo(0,0)}},t)))));
  const main=h('main',{class:'w'});
  if(fromSeed)main.append(h('div',{class:'msg'},'Première utilisation : voici le contenu actuel du site. Chaque changement est enregistré tout seul et visible sur le site en quelques secondes.'));
  if(notice)main.append(h('div',{class:'msg '+notice.k},notice.t));
@@ -442,7 +497,8 @@ async function boot(){
   D=r.data||S;
   D.galleries=D.galleries||[];D.hero=D.hero||{};D.about=D.about||{paragraphs:[]};D.about.paragraphs=D.about.paragraphs||[];
   D.stats=D.stats||[];D.prestations=D.prestations||[];D.video=D.video||{url:''};D.reviews=D.reviews||[];
-  notice=null;render();
+  if(D.avisAuto===undefined)D.avisAuto=true;
+  notice=null;render();loadAV().then(()=>{if(pendingCount())render()});
  }catch(e){
   if(e.status===401)loginView();
   else loginView(e.message);

@@ -1027,6 +1027,44 @@ header.scrolled{box-shadow:0 10px 40px rgba(18,10,18,.15)}
 }
 </script>
 
+
+<style id="avis-v6">
+  .avis-resume{display:flex;align-items:center;gap:18px;margin:-10px 0 40px;padding:22px 26px;border-radius:18px;background:#fff;border:1px solid rgba(41,26,40,.06);box-shadow:0 10px 30px rgba(43,27,42,.05);width:fit-content;max-width:100%}
+  .avis-resume[hidden]{display:none}
+  .avis-resume .avis-score{font-size:3rem}
+  .avis-resume p{margin:4px 0 0;font-size:.92rem;color:var(--plum-3)}
+  .avis-stars-lg{font-size:1.5rem}
+  .avis-stars .vide{color:rgba(43,27,42,.18)}
+  .avis-card .avis-source{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--plum-3);margin-left:auto}
+  .avis-card .avis-top{display:flex;align-items:center;gap:10px}
+  .avis-card figcaption a{color:inherit;text-decoration:none}
+  .avis-card figcaption a:hover{text-decoration:underline}
+  .avis-more{margin-top:22px;text-align:center}
+  .avis-form{margin:0 0 34px;padding:28px;border-radius:18px;background:#fff;border:1px solid rgba(41,26,40,.08);box-shadow:0 14px 40px rgba(43,27,42,.06);max-width:760px}
+  .avis-form[hidden]{display:none}
+  .avis-form-intro{margin:0 0 16px;color:var(--plum-3)}
+  .avis-form fieldset{border:0;padding:0;margin:0 0 6px}
+  .avis-form legend,.avis-form label{font-size:.92rem;font-weight:600;color:var(--plum)}
+  .avis-form label{display:block;margin-top:14px}
+  .avis-form input[type=text],.avis-form textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid rgba(43,27,42,.18);background:#fffdfa;font:inherit;font-weight:400;color:var(--plum)}
+  .avis-form input[type=text]:focus,.avis-form textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,181,109,.22)}
+  .avis-form .req{font-weight:500;font-size:.75rem;color:var(--rose);margin-left:4px;text-transform:uppercase;letter-spacing:.04em}
+  .avis-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  @media (max-width:640px){.avis-form-grid{grid-template-columns:1fr}.avis-form{padding:20px}.avis-resume{gap:14px;padding:18px}}
+  .star-input{display:inline-flex;flex-direction:row-reverse;gap:4px;margin-top:6px}
+  .star-input input{position:absolute;opacity:0;width:1px;height:1px}
+  .star-input label{margin:0;font-size:2.1rem;line-height:1;cursor:pointer;color:rgba(43,27,42,.2);transition:color .15s,transform .15s}
+  .star-input label:hover,.star-input label:hover~label,.star-input input:checked~label{color:var(--gold)}
+  .star-input input:focus-visible+label{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+  .star-input label:hover{transform:scale(1.12)}
+  .avis-piege{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+  .avis-consent{display:flex!important;gap:10px;align-items:flex-start;font-weight:500!important;line-height:1.5}
+  .avis-consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--plum);flex:none}
+  .avis-consent a{color:var(--rose)}
+  .avis-form-msg{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:#fbf3e2;color:#6b4e16;font-size:.95rem}
+  .avis-form-msg.ok{background:#eef6ef;color:#2c5a38}.avis-form-msg.bad{background:#fbefec;color:#8a2f22}
+  .avis-form-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -1769,32 +1807,35 @@ header.scrolled{box-shadow:0 10px 40px rgba(18,10,18,.15)}
   </div>
 
   <!-- ---------- AVIS CLIENTS ----------
-       Les avis affichés ici viennent de deux sources connectées en direct,
-       à configurer dans la CONFIGURATION DES AVIS en bas de page (voir le script) :
-       1) les avis Google de la fiche établissement,
-       2) les avis laissés par les client·e·s via un formulaire.
-       Tant que la configuration n'est pas renseignée, un message explicite
-       s'affiche à la place. -->
+       Avis Google de la fiche + avis déposés sur le site, gérés depuis /admin/ (onglet Avis).
+       La note moyenne est recalculée automatiquement à chaque nouvel avis. -->
   <section class="avis" id="avis">
     <div class="wrap">
       <div class="section-head reveal">
         <h2>Ce qu'on dit de mes décorations</h2>
-        <p>Les avis Google de la fiche établissement, ainsi que les retours laissés directement par mes client·e·s.</p>
+        <p>Les avis de ma fiche Google et ceux que mes client·e·s laissent directement ici.</p>
       </div>
 
-      <div class="avis-group reveal">
+      <div class="avis-resume reveal" id="avis-resume" hidden>
+        <div class="avis-score" id="avis-moyenne">–</div>
+        <div>
+          <div class="avis-stars avis-stars-lg" id="avis-moyenne-etoiles" aria-hidden="true">★★★★★</div>
+          <p id="avis-moyenne-texte"></p>
+        </div>
+      </div>
+
+      <div class="avis-group reveal" id="avis-google">
         <div class="avis-group-head">
-          <div class="avis-score-row" id="google-avis-summary">
-            <div>
-              <div class="avis-score-details"><p>Avis Google : consultez la fiche pour les retours les plus récents.</p></div>
-            </div>
+          <div>
+            <h3>Avis Google</h3>
+            <p class="avis-sub" id="google-avis-sub">Les avis laissés sur ma fiche Google.</p>
           </div>
           <div class="avis-group-actions">
-            <a class="btn btn-outline-dark" id="google-write-review" href="https://www.google.com/search?q=LM+La+D%C3%A9co+for+Party+avis" target="_blank" rel="noopener">Consulter / Laisser un avis sur Google</a>
+            <a class="btn btn-outline-dark" id="google-write-review" href="https://www.google.com/search?q=LM+La+D%C3%A9co+for+Party+avis" target="_blank" rel="noopener">Laisser un avis sur Google</a>
           </div>
         </div>
         <div class="avis-grid" id="google-avis-grid">
-          <p class="avis-empty">Les avis s’afficheront ici une fois la fiche Google connectée.</p>
+          <div class="avis-empty"><p>Retrouvez les avis de mes client·e·s sur ma fiche Google.</p></div>
         </div>
       </div>
 
@@ -1802,14 +1843,47 @@ header.scrolled{box-shadow:0 10px 40px rgba(18,10,18,.15)}
         <div class="avis-group-head">
           <div>
             <h3>Avis de mes client·e·s</h3>
-            <p class="avis-sub">Publiés directement depuis le formulaire d'avis, après validation.</p>
+            <p class="avis-sub">Laissés directement sur ce site.</p>
           </div>
           <div class="avis-group-actions">
-            <a class="btn btn-gold" id="community-write-review" href="#" target="_blank" rel="noopener">Laisser un avis</a>
+            <button class="btn btn-gold" type="button" id="avis-ouvrir" aria-expanded="false" aria-controls="avis-form">Laisser un avis</button>
           </div>
         </div>
+
+        <form class="avis-form" id="avis-form" hidden novalidate>
+          <p class="avis-form-intro">Vous avez fait appel à LM La Déco for Party ? Racontez-nous comment ça s’est passé.</p>
+          <fieldset class="avis-etoiles-choix">
+            <legend>Votre note <span class="req">obligatoire</span></legend>
+            <div class="star-input" role="radiogroup" aria-label="Note sur 5">
+              <input type="radio" name="rating" id="note-5" value="5"><label for="note-5" title="5 étoiles">★</label>
+              <input type="radio" name="rating" id="note-4" value="4"><label for="note-4" title="4 étoiles">★</label>
+              <input type="radio" name="rating" id="note-3" value="3"><label for="note-3" title="3 étoiles">★</label>
+              <input type="radio" name="rating" id="note-2" value="2"><label for="note-2" title="2 étoiles">★</label>
+              <input type="radio" name="rating" id="note-1" value="1"><label for="note-1" title="1 étoile">★</label>
+            </div>
+          </fieldset>
+          <div class="avis-form-grid">
+            <label>Prénom (ou prénom + initiale) <span class="req">obligatoire</span>
+              <input type="text" name="name" maxlength="60" autocomplete="given-name" required placeholder="ex. Sophie L.">
+            </label>
+            <label>Votre événement
+              <input type="text" name="event" maxlength="60" placeholder="ex. Mariage, juin 2026">
+            </label>
+          </div>
+          <label>Votre avis <span class="req">obligatoire</span>
+            <textarea name="text" maxlength="1200" rows="5" required placeholder="Ce que vous avez aimé, l’ambiance, le jour J…"></textarea>
+          </label>
+          <input type="text" name="website" class="avis-piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="avis-consent"><input type="checkbox" name="consent"> J’accepte que mon prénom et mon avis soient publiés sur ce site. <a href="confidentialite.html#avis">En savoir plus</a></label>
+          <p class="avis-form-msg" id="avis-form-msg" role="status" hidden></p>
+          <div class="avis-form-actions">
+            <button class="btn btn-gold" type="submit" id="avis-envoyer">Publier mon avis</button>
+            <button class="btn btn-outline-dark" type="button" id="avis-annuler">Annuler</button>
+          </div>
+        </form>
+
         <div class="avis-grid" id="community-avis-grid">
-          <p class="avis-empty">Les avis laissés par mes client·e·s s'affichent ici automatiquement.</p>
+          <div class="avis-empty"><p>Soyez la première personne à laisser un avis !</p></div>
         </div>
       </div>
     </div>
@@ -2384,186 +2458,6 @@ header.scrolled{box-shadow:0 10px 40px rgba(18,10,18,.15)}
     });
   })();
 
-  // ==========================================================================
-  // AVIS — CONFIGURATION
-  // À remplir par LM La Déco for Party pour connecter les avis en direct.
-  // Voir le mode d'emploi fourni séparément pour obtenir chacune des valeurs.
-  // Tant qu'une valeur reste vide, la section correspondante affiche un
-  // message de remplacement plutôt que de planter.
-  // ==========================================================================
-  const AVIS_CONFIG = {
-    // Clé API Google ("Maps JavaScript API" + "Places API" activées, restreinte
-    // au domaine du site dans Google Cloud Console).
-    googleApiKey: '',
-    // Identifiant Google (Place ID) de la fiche "LM La Déco for Party".
-    googlePlaceId: '',
-    // Lien "Laisser un avis" vers la fiche Google (pré-rempli avec votre fiche LM La Déco for Party).
-    googleWriteReviewUrl: 'https://www.google.com/search?q=LM+La+D%C3%A9co+for+Party+avis',
-    // Lien du formulaire (Google Forms) où les client·e·s laissent leur avis.
-    communityFormUrl: '',
-    // Lien de publication CSV de la feuille de réponses liée au formulaire
-    // (dans Google Sheets : Fichier > Partager > Publier sur le web > CSV).
-    communitySheetCsvUrl: ''
-  };
-
-  function escapeHtml(str){
-    const div = document.createElement('div');
-    div.textContent = str == null ? '' : String(str);
-    return div.innerHTML;
-  }
-  function starString(rating){
-    const r = Math.max(0, Math.min(5, Math.round(Number(rating) || 5)));
-    return '★★★★★'.slice(0, r) + '☆☆☆☆☆'.slice(0, 5 - r);
-  }
-  function markVisible(el){
-    el.classList.add('reveal', 'visible');
-  }
-
-  // ----- Avis Google (via Google Places API) -----
-  function renderGoogleReviews(place){
-    const summary = document.getElementById('google-avis-summary');
-    const grid = document.getElementById('google-avis-grid');
-    const rating = place && place.rating ? place.rating : null;
-    summary.innerHTML = rating
-      ? `<div class="avis-score">${rating.toFixed(1)}</div>
-         <div class="avis-score-details">
-           <div class="avis-stars" aria-hidden="true">${starString(rating)}</div>
-           <p>${place.user_ratings_total || 0} avis sur Google</p>
-         </div>`
-      : `<div class="avis-score-details"><p>Avis Google</p></div>`;
-
-    const reviews = (place && place.reviews) || [];
-    grid.innerHTML = '';
-    reviews.slice(0, 3).forEach(r => {
-      const card = document.createElement('figure');
-      markVisible(card);
-      card.className += ' avis-card';
-      card.innerHTML = `
-        <div class="avis-stars" aria-hidden="true">${starString(r.rating)}</div>
-        <blockquote>« ${escapeHtml((r.text || '').trim())} »</blockquote>
-        <figcaption>${escapeHtml(r.author_name || 'Client Google')} <span>${escapeHtml(r.relative_time_description || 'Avis Google')}</span></figcaption>`;
-      grid.appendChild(card);
-    });
-    if (!grid.children.length) {
-      grid.innerHTML = '<p class="avis-empty">Aucun avis Google à afficher pour le moment.</p>';
-    }
-  }
-
-  function initGoogleReviews(){
-    const grid = document.getElementById('google-avis-grid');
-    const summary = document.getElementById('google-avis-summary');
-    if (!AVIS_CONFIG.googleApiKey || !AVIS_CONFIG.googlePlaceId) {
-      summary.innerHTML = `
-        <div class="avis-score-details">
-          <p>Les avis Google seront affichés ici dès que la fiche sera connectée.</p>
-        </div>`;
-      grid.innerHTML = `
-        <div class="avis-empty">
-          <strong>Votre retour compte.</strong>
-          <p>Vous avez déjà fait appel à LM La Déco for Party ? Consultez la fiche Google pour découvrir les avis disponibles ou partager votre expérience.</p>
-          <a href="${escapeHtml(AVIS_CONFIG.googleWriteReviewUrl)}" target="_blank" rel="noopener noreferrer">Consulter la fiche Google ↗</a>
-        </div>`;
-      return;
-    }
-    window.__initGooglePlaces = () => {
-      try {
-        const service = new google.maps.places.PlacesService(document.createElement('div'));
-        service.getDetails(
-          { placeId: AVIS_CONFIG.googlePlaceId, fields: ['rating', 'user_ratings_total', 'reviews'] },
-          (place, status) => {
-            if (status === google.maps.places.PlacesServiceStatus.OK) {
-              renderGoogleReviews(place);
-            } else {
-              grid.innerHTML = '<p class="avis-empty">Impossible de charger les avis Google pour le moment.</p>';
-            }
-          }
-        );
-      } catch (err) {
-        grid.innerHTML = '<p class="avis-empty">Impossible de charger les avis Google pour le moment.</p>';
-      }
-    };
-    const script = document.createElement('script');
-    script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(AVIS_CONFIG.googleApiKey)}&libraries=places&callback=__initGooglePlaces`;
-    script.async = true;
-    script.onerror = () => { grid.innerHTML = '<p class="avis-empty">Impossible de charger les avis Google pour le moment.</p>'; };
-    document.head.appendChild(script);
-  }
-
-  // ----- Avis communauté (via une feuille Google Sheets publiée en CSV) -----
-  function parseCsv(text){
-    const rows = [];
-    let row = [], field = '', inQuotes = false;
-    for (let i = 0; i < text.length; i++){
-      const c = text[i];
-      if (inQuotes){
-        if (c === '"'){
-          if (text[i + 1] === '"'){ field += '"'; i++; } else { inQuotes = false; }
-        } else field += c;
-      } else if (c === '"'){
-        inQuotes = true;
-      } else if (c === ','){
-        row.push(field); field = '';
-      } else if (c === '\n' || c === '\r'){
-        if (c === '\r' && text[i + 1] === '\n') i++;
-        row.push(field); field = ''; rows.push(row); row = [];
-      } else {
-        field += c;
-      }
-    }
-    if (field.length || row.length){ row.push(field); rows.push(row); }
-    return rows.filter(r => r.some(v => v.trim() !== ''));
-  }
-
-  function initCommunityReviews(){
-    const grid = document.getElementById('community-avis-grid');
-    const writeBtn = document.getElementById('community-write-review');
-    writeBtn.href = AVIS_CONFIG.communityFormUrl || AVIS_CONFIG.googleWriteReviewUrl;
-
-    if (!AVIS_CONFIG.communitySheetCsvUrl) {
-      grid.innerHTML = '<p class="avis-empty">Les avis laissés par mes client·e·s s\'affichent ici automatiquement dès que le formulaire est connecté.</p>';
-      return;
-    }
-    fetch(AVIS_CONFIG.communitySheetCsvUrl)
-      .then(res => res.text())
-      .then(text => {
-        const rows = parseCsv(text);
-        if (!rows.length) throw new Error('empty');
-        const header = rows[0].map(h => h.trim().toLowerCase());
-        const idx = (...names) => names.map(n => header.indexOf(n)).find(v => v !== -1) ?? -1;
-        const iName = idx('nom', 'prénom');
-        const iOcc = idx("type d'événement", 'occasion', 'événement');
-        const iNote = idx('note', 'étoiles');
-        const iAvis = idx('avis', 'commentaire', 'message');
-        const iOk = idx('approuvé', 'approuve', 'publié');
-
-        const items = rows.slice(1)
-          .filter(r => iOk === -1 || (r[iOk] || '').trim().toLowerCase() === 'oui')
-          .reverse();
-
-        grid.innerHTML = '';
-        items.slice(0, 9).forEach(r => {
-          const rating = iNote !== -1 ? parseInt(r[iNote], 10) : 5;
-          const card = document.createElement('figure');
-          markVisible(card);
-          card.className += ' avis-card';
-          const occ = iOcc !== -1 && r[iOcc] ? `<span>${escapeHtml(r[iOcc].trim())}</span>` : '';
-          card.innerHTML = `
-            <div class="avis-stars" aria-hidden="true">${starString(rating)}</div>
-            <blockquote>« ${escapeHtml((iAvis !== -1 ? r[iAvis] : '').trim())} »</blockquote>
-            <figcaption>${escapeHtml((iName !== -1 && r[iName] ? r[iName] : 'Client·e').trim())} ${occ}</figcaption>`;
-          grid.appendChild(card);
-        });
-        if (!grid.children.length) {
-          grid.innerHTML = '<p class="avis-empty">Aucun avis publié pour le moment — soyez la première personne à en laisser un !</p>';
-        }
-      })
-      .catch(() => {
-        grid.innerHTML = '<p class="avis-empty">Les avis laissés par mes client·e·s s\'affichent ici automatiquement dès que le formulaire est connecté.</p>';
-      });
-  }
-
-  initGoogleReviews();
-  initCommunityReviews();
 
   // Champs conditionnels "Autre"
   document.querySelectorAll('.pill-group').forEach(group => {
@@ -2736,19 +2630,25 @@ header.scrolled{box-shadow:0 10px 40px rgba(18,10,18,.15)}
   if (!counters.length) return;
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Les décimales (ex. note 4,8) sont gérées avec data-decimals ; la note peut changer en direct.
+  const fmt = (v, dec) => dec ? v.toFixed(dec).replace('.', ',') : String(Math.round(v));
   function animateCounter(el) {
-    const target = parseInt(el.dataset.target, 10);
-    if (reduced) { el.textContent = target; return; }
+    const target = parseFloat(el.dataset.target) || 0;
+    const dec = parseInt(el.dataset.decimals || '0', 10);
+    const from = el.dataset.done ? (parseFloat(String(el.textContent).replace(',', '.')) || 0) : 0;
+    el.dataset.done = '1';
+    if (reduced) { el.textContent = fmt(target, dec); return; }
     const duration = 1800;
     const start = performance.now();
     function step(now) {
       const progress = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = Math.round(eased * target);
+      el.textContent = fmt(from + (target - from) * eased, dec);
       if (progress < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
   }
+  window.LM_animateCounter = animateCounter;
 
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => {

@@ -9,7 +9,7 @@ Depuis l'administration, on peut modifier :
 - **Accueil** : la grande photo du haut, ainsi que la photo et le texte de « Qui suis-je ? ».
 - **Prestations** : la liste des prestations et les 4 chiffres clés.
 - **Vidéo** : remplacer la vidéo de démonstration ou masquer cette section.
-- **Avis** : ajouter les avis de vrais clients (recopiés fidèlement, avec leur accord).
+- **Avis** : gérer les avis laissés par les visiteurs (publier, masquer, supprimer), relier la fiche Google, et recopier à la main des avis reçus ailleurs. La note moyenne (avis Google + avis du site) et le chiffre « Note clients » se recalculent tout seuls à chaque nouvel avis.
 - **Remise à zéro** : revenir au contenu d'origine, une partie à la fois.
 - **Sauvegarde** : télécharger un .zip avec tous les textes, toutes les photos et la vidéo.
 
@@ -44,6 +44,23 @@ Netlify > le projet > **Project configuration > Environment variables > Add a va
 - Valeur : le nouveau code (une phrase longue, facile à retenir)
 
 Ensuite : **Deploys > Trigger deploy > Deploy project**.
+
+---
+
+## Avis Google (une seule fois, environ 15 minutes)
+
+Pour afficher les avis et la note de la fiche Google sur le site, il faut une **clé Google**. Elle est gratuite pour un petit site comme celui-ci. Le site relit la fiche au plus toutes les 6 heures, soit environ 120 demandes par mois, alors que Google en offre 1 000 gratuites par mois pour ce service.
+
+Il faut d'abord que l'entreprise ait une fiche Google (business.google.com). Ensuite :
+
+1. Allez sur **console.cloud.google.com**, connecté avec **lmladecoforparty@gmail.com**, et créez un projet (par exemple « Site LM »).
+2. Menu **APIs et services > Bibliothèque**, cherchez **Places API (New)** et cliquez sur **Activer**. Google demande d'ajouter un moyen de paiement : c'est obligatoire, même pour l'usage gratuit.
+3. **Sécurité conseillée** : dans **APIs et services > Places API (New) > Quotas**, limitez les demandes « Place Details » à **30 par jour**. Ainsi, le forfait gratuit ne peut jamais être dépassé.
+4. **APIs et services > Identifiants > Créer des identifiants > Clé API**. Dans les restrictions de la clé, choisissez **Restreindre la clé**, puis cochez **Places API (New)**.
+5. Copiez la clé. Dans Netlify : le projet > **Project configuration > Environment variables > Add a variable**. Clé : `GOOGLE_PLACES_KEY`, valeur : la clé copiée. Puis **Deploys > Trigger deploy > Deploy project**.
+6. Dans l'administration : onglet **Avis > Fiche Google > Chercher**, puis cliquez sur **C'est ma fiche** à côté de la bonne entreprise.
+
+Tant que la clé n'est pas réglée, le site affiche simplement un bouton vers la fiche Google, et la note est calculée avec les avis du site.
 
 ---
 
