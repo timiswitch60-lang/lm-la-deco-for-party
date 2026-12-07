@@ -1065,6 +1065,48 @@ header.scrolled{box-shadow:0 10px 40px rgba(18,10,18,.15)}
   .avis-form-msg.ok{background:#eef6ef;color:#2c5a38}.avis-form-msg.bad{background:#fbefec;color:#8a2f22}
   .avis-form-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 </style>
+
+<style id="devis-sms-v7">
+  .envoi-choix{margin-top:22px;width:100%}
+  .envoi-titre{font-weight:600;margin:0 0 12px;color:inherit}
+  .envoi-boutons{display:flex;flex-wrap:wrap;gap:12px}
+  .envoi-boutons .btn{min-height:52px}
+  #sms-btn,#sms-btn:focus{background:transparent;color:var(--ivory,#fffaf4);border:1px solid rgba(255,250,244,.45)}
+  #sms-btn:hover{border-color:var(--gold-light,#f1d9a1);color:var(--gold-light,#f1d9a1)}
+  #sms-aide{margin-top:10px}
+  .sms-fin{margin-top:20px;padding:16px 18px;border-radius:14px;border:1px solid rgba(255,250,244,.18);background:rgba(255,250,244,.06);line-height:1.7}
+  .sms-fin .btn{margin-top:12px}
+  .sms-fin a,.sms-qr a{color:var(--gold-light,#f1d9a1)}
+  .sms-qr{margin-top:20px;display:grid;grid-template-columns:minmax(0,280px) 1fr;gap:26px;align-items:center;padding:22px;border-radius:16px;border:1px solid rgba(255,250,244,.18);background:rgba(255,250,244,.06)}
+  .sms-fin[hidden],.sms-qr[hidden]{display:none}
+  .sms-qrcode{background:#fff;border-radius:12px;padding:8px;line-height:0;width:100%;max-width:280px}
+  .sms-qrcode svg{display:block;width:100%;height:auto}
+  .sms-qrtxt h3{margin:0 0 10px;font-size:1.25rem}
+  .sms-qrtxt ol{margin:0 0 12px;padding-left:20px;line-height:1.7}
+  .sms-qrtxt p{margin:0 0 10px}
+  .sms-qrn{color:var(--gold-light,#f1d9a1)}
+  .sms-qrs{font-size:.9rem;opacity:.85}
+  .sms-qr .lien{background:none;border:0;padding:0;font:inherit;color:var(--gold-light,#f1d9a1);text-decoration:underline;cursor:pointer}
+  @media (max-width:640px){.sms-qr{grid-template-columns:1fr;justify-items:center}.sms-qrtxt{width:100%}.envoi-boutons .btn{flex:1 1 100%}}
+</style>
+
+<style id="quand-v7">
+  .quand-grid{align-items:end}
+  .field-hint{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:400;opacity:.6}
+  .quand{position:relative;max-width:340px}
+  .quand-ico{position:absolute;left:16px;top:50%;width:20px;height:20px;transform:translateY(-50%);fill:none;stroke:var(--gold-light,#f1d9a1);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+  #devis-form .quand input[type="date"],#devis-form .quand input[type="time"]{
+    width:100%;min-height:56px;padding:14px 16px 14px 50px;border:1px solid rgba(255,250,244,.22)!important;border-radius:14px!important;
+    background:rgba(255,250,244,.05);color:var(--ivory,#fffaf4);font-family:'Inter',sans-serif;font-size:1.05rem;letter-spacing:.02em;
+    color-scheme:dark;cursor:pointer;transition:border-color .25s,background .25s,box-shadow .25s}
+  #devis-form .quand input:hover{border-color:rgba(241,217,161,.55)!important;background:rgba(255,250,244,.08)}
+  #devis-form .quand input:focus{border-color:var(--gold-light,#f1d9a1)!important;box-shadow:0 0 0 4px rgba(216,181,109,.16);outline:none}
+  #devis-form .quand input::-webkit-calendar-picker-indicator{opacity:.7;cursor:pointer;filter:invert(1)}
+  #devis-form .quand input::-webkit-calendar-picker-indicator:hover{opacity:1}
+  #devis-form .quand input::-webkit-datetime-edit{padding:0}
+  #devis-form .quand input:invalid{border-color:rgba(255,250,244,.22)!important}
+  @media (max-width:720px){.quand{max-width:none}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -1897,11 +1939,10 @@ header.scrolled{box-shadow:0 10px 40px rgba(18,10,18,.15)}
         <p>Répondez à quelques questions, je reviens vers vous sous 48h avec une proposition adaptée à votre événement.</p>
       </div>
 
-      <form class="devis-form reveal" id="devis-form" action="https://formsubmit.co/lmladecoforparty@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="NOUVELLE DEMANDE DE DEVIS | LM LA DÉCO FOR PARTY">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="true">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <form class="devis-form reveal" id="devis-form" name="devis" action="/merci.html" method="POST" data-netlify="true" netlify-honeypot="_honey">
+        <input type="hidden" name="form-name" value="devis">
+        <input type="hidden" name="subject" value="NOUVELLE DEMANDE DE DEVIS | LM LA DÉCO FOR PARTY">
+        <p style="display:none"><label>Ne pas remplir : <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></p>
 
         <fieldset>
           <legend>Êtes-vous ? <span class="req">obligatoire</span></legend>
@@ -2160,14 +2201,21 @@ header.scrolled{box-shadow:0 10px 40px rgba(18,10,18,.15)}
           </div>
         </fieldset>
 
-        <div class="field">
-          <label class="field-label" for="heure_installation">Heure souhaitée d'installation</label>
-          <input type="time" name="Heure souhaitée d'installation" id="heure_installation">
-        </div>
-
-        <div class="field">
-          <label class="field-label" for="date_evenement">Date de l'événement (si connue)</label>
-          <input type="date" name="Date de l'événement" id="date_evenement">
+        <div class="form-grid-2 quand-grid">
+          <div class="field">
+            <label class="field-label" for="date_evenement">Date de l'événement <span class="field-hint">(si connue)</span></label>
+            <div class="quand">
+              <svg class="quand-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+              <input type="date" name="Date de l'événement" id="date_evenement">
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="heure_installation">Heure souhaitée d'installation</label>
+            <div class="quand">
+              <svg class="quand-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+              <input type="time" name="Heure souhaitée d'installation" id="heure_installation" step="900">
+            </div>
+          </div>
         </div>
 
         <div class="field">
@@ -2241,8 +2289,34 @@ header.scrolled{box-shadow:0 10px 40px rgba(18,10,18,.15)}
           <a href="mailto:lmladecoforparty@gmail.com">lmladecoforparty@gmail.com</a>.
           Consultez notre <a href="confidentialite.html">politique de confidentialité</a>.
         </p>
-<button type="submit" class="btn btn-gold" id="submit-btn">Envoyer ma demande de devis</button>
+<div class="envoi-choix" role="group" aria-labelledby="envoi-titre">
+          <p class="envoi-titre" id="envoi-titre">Comment voulez-vous envoyer votre demande ?</p>
+          <div class="envoi-boutons">
+            <button type="submit" class="btn btn-gold" id="submit-btn"><span aria-hidden="true">✉</span> Envoyer par e-mail</button>
+            <button type="button" class="btn btn-outline-light" id="sms-btn"><span aria-hidden="true">💬</span> <span id="sms-btn-txt">Envoyer par message</span></button>
+          </div>
+          <p class="form-note" id="sms-aide">Par message : votre demande est écrite pour vous dans un SMS, vous n’avez plus qu’à appuyer sur Envoyer.</p>
+        </div>
           <span class="form-note">Vos informations ne servent qu'à préparer votre devis, elles ne sont jamais partagées.</span>
+        </div>
+
+        <div id="sms-fin" class="sms-fin" hidden role="status">
+          <b>Votre message est prêt.</b> S’il ne s’ouvre pas dans vos messages, copiez-le et envoyez-le au <a href="tel:+33625822220" class="nw">06 25 82 22 20</a>.
+          <br><button type="button" class="btn btn-outline-light" id="sms-copier">Copier le message</button>
+        </div>
+        <div id="sms-qr" class="sms-qr" hidden role="status">
+          <div class="sms-qrcode" id="sms-qrcode" aria-label="QR code à scanner avec votre téléphone"></div>
+          <div class="sms-qrtxt">
+            <h3>Scannez ce code avec votre téléphone</h3>
+            <ol>
+              <li>Ouvrez l’appareil photo de votre téléphone et visez le code.</li>
+              <li>Touchez le lien qui s’affiche : votre application Messages s’ouvre avec votre demande déjà écrite.</li>
+              <li>Appuyez sur Envoyer.</li>
+            </ol>
+            <p class="sms-qrn" id="sms-qrn" hidden>Votre description est longue : elle est un peu raccourcie dans le code. Le message complet se copie avec le lien ci-dessous.</p>
+            <p>Pas de téléphone sous la main ? Appelez le <a href="tel:+33625822220" class="nw">06 25 82 22 20</a> ou <button type="button" class="lien" id="sms-copier2">copiez le message</button>.</p>
+            <p class="sms-qrs">Cet appareil envoie des SMS ? <a id="sms-lien" href="sms:+33625822220">Ouvrir mes messages</a></p>
+          </div>
         </div>
 
         <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
@@ -2528,7 +2602,7 @@ header.scrolled{box-shadow:0 10px 40px rgba(18,10,18,.15)}
     }
     submitBtn.disabled = true;
     submitBtn.textContent = 'Envoi en cours…';
-    // Le navigateur poursuit ensuite l'envoi normal du formulaire vers FormSubmit.
+    // Le navigateur poursuit ensuite l'envoi normal du formulaire vers Netlify Forms (page /merci.html ensuite).
   });
 
   // Enhanced motion, reading progress and accessible back-to-top control.
@@ -2858,5 +2932,7 @@ header.scrolled{box-shadow:0 10px 40px rgba(18,10,18,.15)}
 </script>
 
 <script src="site-data.js" defer></script>
+<script src="qr.js" defer></script>
+<script src="devis-sms.js" defer></script>
 </body>
 </html>

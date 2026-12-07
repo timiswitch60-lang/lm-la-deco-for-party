@@ -68,3 +68,9 @@ Ces changements améliorent l’information et les bonnes pratiques, mais ne con
 - La politique de confidentialité est complétée (section « Avis clients et avis Google »).
 
 - Code d’accès de l’administration : protégé par une empreinte (dépôt GitHub public).
+
+## Version V7 — devis par message et sécurité de l'admin
+- Demande de devis : au moment d'envoyer, choix entre « Envoyer par e-mail » (inchangé, FormSubmit) et « Envoyer par message ».
+  Sur téléphone, l'application Messages s'ouvre avec la demande déjà écrite vers le 06 25 82 22 20 ; sur ordinateur ou tablette, un QR code s'affiche
+  (à scanner avec le téléphone, Android ou iPhone). Fichiers : `devis-sms.js` et `qr.js` (générateur de QR code sans service externe).
+- Admin : le code d'accès n'est écrit nulle part en clair (empreinte scrypt côté serveur, rien dans les pages) et 8 essais ratés bloquent la connexion 15 minutes.

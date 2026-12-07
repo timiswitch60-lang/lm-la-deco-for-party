@@ -31,13 +31,28 @@ async function removeMedia(urls) {
   return n;
 }
 
-export default async (req) => {
+export default async (req, context) => {
   const q = new URL(req.url).searchParams;
   const action = q.get('action') || '';
   try {
     if (action === 'login' && req.method === 'POST') {
+      /* anti-devinette : 8 essais ratés depuis une même connexion bloquent la connexion 15 minutes */
+      const ip = (context && context.ip) || req.headers.get('x-nf-client-connection-ip') || 'inconnu';
+      const lk = 'login/' + crypto.createHash('sha256').update('lm' + ip).digest('hex').slice(0, 24);
+      const ds = dataStore();
+      const tries = (await ds.get(lk, { type: 'json' }).catch(() => null)) || { n: 0, at: 0 };
+      if (tries.n >= 8 && Date.now() - tries.at < 15 * 60 * 1000) {
+        await sleep(1200);
+        return json(429, { error: 'locked', message: 'Trop d’essais. Réessayez dans 15 minutes.' });
+      }
       const { code } = JSON.parse((await readBody(req, 4096)).toString() || '{}');
-      if (!codeOk(code)) { await sleep(1200); return json(401, { error: 'bad', message: 'Code incorrect.' }); }
+      if (!codeOk(code)) {
+        const n = Date.now() - tries.at > 15 * 60 * 1000 ? 1 : tries.n + 1;
+        await ds.setJSON(lk, { n, at: Date.now() }).catch(() => {});
+        await sleep(1200);
+        return json(401, { error: 'bad', message: 'Code incorrect.' });
+      }
+      await ds.delete(lk).catch(() => {});
       return json(200, { ok: true }, { 'set-cookie': cookieHeader(await makeToken(), 12 * 3600) });
     }
     if (action === 'logout') return json(200, { ok: true }, { 'set-cookie': cookieHeader('', 0) });
