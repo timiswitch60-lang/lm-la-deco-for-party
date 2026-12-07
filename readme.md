@@ -66,3 +66,5 @@ Ces changements améliorent l’information et les bonnes pratiques, mais ne con
 - Les avis de la fiche Google s'affichent (clé Google `GOOGLE_PLACES_KEY` à régler dans Netlify : voir `GUIDE-ADMIN.md`).
 - La note moyenne (Google + site) et le chiffre « Note clients » se recalculent en direct à chaque avis.
 - La politique de confidentialité est complétée (section « Avis clients et avis Google »).
+
+- Code d’accès de l’administration : protégé par une empreinte (dépôt GitHub public).
