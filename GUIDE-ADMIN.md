@@ -2,7 +2,7 @@
 
 Adresse de l'administration : **votresite.netlify.app/admin/** (ou **votredomaine.fr/admin/**)
 
-Code d'accès : **deco-ruban-paillette-4827**
+Code d'accès : donné séparément (il n'est volontairement écrit nulle part dans ces fichiers). Pour le changer, voir plus bas.
 
 Depuis l'administration, on peut modifier :
 - **Galeries** : ajouter, retirer, réordonner ou masquer des photos et des galeries, ou créer une nouvelle galerie (un nouveau thème).
@@ -38,7 +38,7 @@ Les changements s'enregistrent tout seuls et apparaissent sur le site en quelque
 
 Le stockage des photos et des vidéos (Netlify Blobs) se crée tout seul au premier enregistrement. Il n'y a rien à activer.
 
-### 3. Changer le code d'accès (fortement conseillé)
+### 3. Changer le code d’accès (facultatif)
 Netlify > le projet > **Project configuration > Environment variables > Add a variable**
 - Clé : `ADMIN_CODE`
 - Valeur : le nouveau code (une phrase longue, facile à retenir)

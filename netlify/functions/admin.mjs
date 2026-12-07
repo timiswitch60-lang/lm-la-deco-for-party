@@ -38,11 +38,11 @@ export default async (req) => {
     if (action === 'login' && req.method === 'POST') {
       const { code } = JSON.parse((await readBody(req, 4096)).toString() || '{}');
       if (!codeOk(code)) { await sleep(1200); return json(401, { error: 'bad', message: 'Code incorrect.' }); }
-      return json(200, { ok: true }, { 'set-cookie': cookieHeader(makeToken(), 12 * 3600) });
+      return json(200, { ok: true }, { 'set-cookie': cookieHeader(await makeToken(), 12 * 3600) });
     }
     if (action === 'logout') return json(200, { ok: true }, { 'set-cookie': cookieHeader('', 0) });
 
-    if (!isAdmin(req)) return json(401, { error: 'auth', message: 'Connectez-vous.' });
+    if (!(await isAdmin(req))) return json(401, { error: 'auth', message: 'Connectez-vous.' });
     if (req.method === 'POST' && req.headers.get('x-admin') !== '1') return json(403, { error: 'csrf' });
 
     if (action === 'data') {

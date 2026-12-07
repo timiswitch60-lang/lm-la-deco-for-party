@@ -2,13 +2,14 @@ import crypto from 'node:crypto';
 import { getStore } from '@netlify/blobs';
 
 /* ------------------------------------------------------------------
-   Réglages. Pour changer le code d'accès : Netlify > Project configuration
-   > Environment variables > ADMIN_CODE, puis redéployer.
+   Réglages. Le code d'accès n'est jamais écrit en clair ici : seule son
+   empreinte (scrypt) l'est. Pour le changer : Netlify > Project configuration
+   > Environment variables > ADMIN_CODE (prioritaire sur l'empreinte), puis redéployer.
 ------------------------------------------------------------------ */
 export const COOKIE = 'lm_admin';
 const TTL = 12 * 3600; // durée d'une connexion, en secondes
-const ADMIN_CODE = () => process.env.ADMIN_CODE || 'deco-ruban-paillette-4827';
-const secret = () => process.env.SESSION_SECRET || ('lm-deco-9c1f6a2e7b04d3' + ADMIN_CODE());
+const CODE_SALT = 'fbb8a3fbd08b8708bb29ca234859a7f9';
+const CODE_HASH = '3c60a278f629985c789b2680a7c737518a07b573ad68e94b7ca7a8f44727655a';
 
 /* Stockages Netlify Blobs (gratuits, créés automatiquement au premier enregistrement) */
 export const dataStore = () => getStore({ name: 'lm-site', consistency: 'strong' });
@@ -25,17 +26,29 @@ export const json = (status, obj, headers = {}) =>
   new Response(JSON.stringify(obj), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers } });
 
 /* ---------- session ---------- */
-const b64 = (s) => Buffer.from(s).toString('base64url');
-const sign = (p) => crypto.createHmac('sha256', secret()).update(p).digest('base64url');
-export function makeToken() {
-  const p = b64(String(Math.floor(Date.now() / 1000) + TTL));
-  return p + '.' + sign(p);
+/* Clé de signature des connexions : variable SESSION_SECRET, sinon une clé aléatoire
+   créée au premier passage et gardée dans le stockage privé Netlify Blobs. */
+let SECRET = null;
+async function secret() {
+  if (process.env.SESSION_SECRET) return process.env.SESSION_SECRET;
+  if (SECRET) return SECRET;
+  const st = dataStore();
+  let s = await st.get('session-secret').catch(() => null);
+  if (!s) { s = crypto.randomBytes(32).toString('hex'); await st.set('session-secret', s); s = (await st.get('session-secret')) || s; }
+  SECRET = s;
+  return s;
 }
-function checkToken(t) {
+const b64 = (s) => Buffer.from(s).toString('base64url');
+const sign = async (p) => crypto.createHmac('sha256', await secret()).update(p).digest('base64url');
+export async function makeToken() {
+  const p = b64(String(Math.floor(Date.now() / 1000) + TTL));
+  return p + '.' + (await sign(p));
+}
+async function checkToken(t) {
   if (!t) return false;
   const [p, s] = String(t).split('.');
   if (!p || !s) return false;
-  const a = Buffer.from(s), b = Buffer.from(sign(p));
+  const a = Buffer.from(s), b = Buffer.from(await sign(p));
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return false;
   const exp = Number(Buffer.from(p, 'base64url').toString());
   return Number.isFinite(exp) && exp > Date.now() / 1000;
@@ -51,8 +64,13 @@ export function cookieOf(req) {
 export const isAdmin = (req) => checkToken(cookieOf(req));
 export const cookieHeader = (v, maxAge) => `${COOKIE}=${encodeURIComponent(v)}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${maxAge}`;
 export function codeOk(code) {
-  const h = (x) => crypto.createHash('sha256').update(String(x)).digest();
-  return crypto.timingSafeEqual(h(code || ''), h(ADMIN_CODE()));
+  code = String(code || '').slice(0, 200);
+  if (process.env.ADMIN_CODE) {
+    const h = (x) => crypto.createHash('sha256').update(String(x)).digest();
+    return crypto.timingSafeEqual(h(code), h(process.env.ADMIN_CODE));
+  }
+  const got = crypto.scryptSync(code, CODE_SALT, 32, { N: 16384, r: 8, p: 1 });
+  return crypto.timingSafeEqual(got, Buffer.from(CODE_HASH, 'hex'));
 }
 
 export async function readBody(req, max) {
